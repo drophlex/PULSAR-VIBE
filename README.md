@@ -1,6 +1,6 @@
 <h1 align="center">P U L S A R · Vibe</h1>
 <p align="center"><b>a drum machine for broken beats, a native Vibe for VIBE FM</b> · <i>una caja de ritmos para beats rotos, Vibe nativo para VIBE FM</i><br>
-DARK FUNK DURCAL DESIGN · BUILT AT <b>POLARIS SOUND LAB</b> · MÉRIDA, YUCATÁN, MÉXICO<br>
+DARK FUNK DURCAL DESIGN · BUILT AT <b>POLARIS SOUND LAB</b> · YUCATÁN, MÉXICO<br>
 <a href="https://www.instagram.com/polaris.sound.lab/">Instagram @polaris.sound.lab</a> · <a href="https://www.youtube.com/PolarisSoundLab">YouTube PolarisSoundLab</a></p>
 
 <p align="center">
@@ -83,4 +83,4 @@ Built with the VIBE FM SDK (Apache-2.0, © Sven Trogus). Patterns are written by
 
 El manual completo en español está en [`manual/`](manual/). El programa está en inglés.
 
-**DARK FUNK DURCAL DESIGN · CONSTRUIDO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO** — Gratis y de código abierto (AGPL-3.0). [Dona con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD).
+**DARK FUNK DURCAL DESIGN · CONSTRUIDO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO** — Gratis y de código abierto (AGPL-3.0). [Dona con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD).

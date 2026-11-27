@@ -10,5 +10,5 @@ It uses the 480 × 320 screen, the 16 velocity pads (the drums, the tricks, the 
 
 Built and checked by GitHub Actions with the VIBE FM SDK (`vibe-check` passes).
 
-DARK FUNK DURCAL DESIGN · BUILT AT POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO · Instagram @polaris.sound.lab · YouTube PolarisSoundLab
+DARK FUNK DURCAL DESIGN · BUILT AT POLARIS SOUND LAB · YUCATÁN, MÉXICO · Instagram @polaris.sound.lab · YouTube PolarisSoundLab
 Free and open source (AGPL-3.0) · Donate: https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD

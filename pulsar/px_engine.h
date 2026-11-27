@@ -1,5 +1,5 @@
 /* PULSAR · VIBE FM: the C side of the engine (px_engine.cpp wraps engine/pulsar.h). AGPL-3.0-or-later
- * a drum machine for broken beats · Dark Funk Durcal design · Polaris Sound Lab · Mérida, Yucatán, México */
+ * a drum machine for broken beats · Dark Funk Durcal design · Polaris Sound Lab · Yucatán, México */
 #pragma once
 #include <stdint.h>
 #ifdef __cplusplus
