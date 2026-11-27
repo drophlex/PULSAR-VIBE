@@ -1,0 +1,7 @@
+{"what": "A drum machine for broken beats as a native Vibe: 12 styles x 12 patterns, each with its B variation and fill (the DFD LIVE LAB families + 6 classics), 16 tracks of samples, sliced breaks kept in time and synthesis, ratchets with 6 shapes, conditions, polymeter, 16 one-button tricks on the pads, 92 CC0 / public-domain sounds. MIDI out, DAW tempo, a big stage.",
+ "author": "Polaris Sound Lab",
+ "kinds": ["drums", "groovebox"],
+ "cheat": "https://github.com/drophlex/PULSAR-VIBE/blob/main/manual/PULSAR-Vibe-Manual-EN.pdf",
+ "image": "docs/images/fmhub-card.png",
+ "video": "https://github.com/drophlex/PULSAR-VIBE/raw/main/docs/video/PULSAR-VIBE-demo.mp4",
+ "color": "#FF5A36"}
