@@ -30,13 +30,13 @@ It runs in your DAW through VIBE FM VST, in the browser (the Playground) and on 
 
 | VIBE feature | in PULSAR |
 |---|---|
-| **480 × 320 screen** | all 16 tracks × 16 steps at once with the playhead; six pages (PLAY · SOUND · SPACE · TRICKS · MIX · SEQ) |
+| **480 × 320 screen** | the original LIVE view: 16 channel strips with their faders and pads lighting with every hit; the step row; six pages (PLAY · SOUND · SPACE · TRICKS · MIX · SEQ) |
 | **16 velocity pads** | the 16 tracks (note repeat on TRICKS) · the 16 tricks · the mutes / solos · the steps |
 | **4 knobs + A / B / DATA** | the page's values · A the track, B its sound (through all 92), DATA the pattern – as on every Vibe |
 | **MIDI out** | every hit on channel 10 with the GM drum notes, sample-exact, and MIDI clock |
 | **CV / Gate** | the kick's hits as gate, its velocity as CV |
 | **The DAW** | the DAW's tempo; PLAY / STOP stay PULSAR's own, as in XO |
-| **The stage** | the whole grid (click a step), the 12 styles, the 16 tricks, PLAY / NEW / VARY / A-B |
+| **The stage** | the web version's LIVE view: 16 strips (fader, pad, MUTE), the patterns 1–12, the style, the step row, the 16 tricks, glue and volume |
 | **The Editor** | 121 automatable parameters on 10 cards, the mixer (SDK 11: level, pan, mute, solo × 16), NEW / VARY / A-B buttons |
 | **Extra memory** | 92 sounds (2.6 MB, ADPCM / μ-law in the `.wasm`, decoded once at start), 432 patterns |
 

@@ -1,4 +1,6 @@
-**PULSAR as a native Vibe for VIBE FM.** A drum machine for broken beats: 12 styles x 12 patterns with B and fill, 16 tricks, 92 CC0 sounds.
+**PULSAR 1.1 · a native Vibe for VIBE FM.** New in 1.1: the original PULSAR look – the LIVE view's 16 channel strips with their faders and pads, the step row, the tricks, cyan on deep night blue – on the screen and the stage.
+
+ A drum machine for broken beats: 12 styles x 12 patterns with B and fill, 16 tricks, 92 CC0 sounds.
 
 - `pulsar.zip`: drop it onto the VIBE FM VST window.
 - `pulsar.wasm`: drop it onto the device in the VIBE FM Playground.

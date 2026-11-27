@@ -1,7 +1,7 @@
 # PULSAR · Vibe – the manual's content (English / Spanish). Built by tools/manual.py.
 NAME = 'PULSAR'
-COLOR = '#FF5A36'
-BG = '#08080C'
+COLOR = '#3ED6EA'
+BG = '#0B0D12'
 SHOTS = 'docs/images'
 REPO = 'https://github.com/drophlex/PULSAR-VIBE'
 DON = 'https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD'
@@ -11,7 +11,7 @@ def build(T, shot, table):
     P = []
     P.append(('cover', f'''
 <div><h1>PULSAR</h1><div class="tag">{T('a drum machine for broken beats, for VIBE FM', 'una caja de ritmos para beats rotos, para VIBE FM')}</div>
-<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.0</div></div>
+<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.1</div></div>
 {shot('stage')}
 <div class="credit"><b>DARK FUNK DURCAL DESIGN · {T('BUILT AT', 'CONSTRUIDO EN')} POLARIS SOUND LAB</b><br>Mérida, Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
