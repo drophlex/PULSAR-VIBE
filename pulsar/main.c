@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later
  * PULSAR – a drum machine for broken beats, as a native Vibe for VIBE FM (VIBE FM SDK 28).
- * DARK FUNK DURCAL DESIGN · BUILT AT POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO
+ * DARK FUNK DURCAL DESIGN · BUILT AT POLARIS SOUND LAB · YUCATÁN, MÉXICO
  * Instagram @polaris.sound.lab · YouTube PolarisSoundLab · donate: PayPal drophlex@gmail.com
  *
  * The engine of the web version and the plug-in (engine/pulsar.h, unchanged): 16 tracks of samples, breaks (sliced, kept in
@@ -25,7 +25,7 @@ char *strcpy(char *d, const char *s);
 
 VIBE_PARALLEL_AUDIO
 
-#define VERSION "1.1"
+#define VERSION "1.1.1"
 /* the original PULSAR palette (the web version and the plug-in): deep night blue, slate panels, cyan, the role colours */
 #define C_BG     0x0B0D12
 #define C_NIGHT  0x0E1117

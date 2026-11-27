@@ -13,7 +13,7 @@ def build(T, shot, table):
 <div><h1>PULSAR</h1><div class="tag">{T('a drum machine for broken beats, for VIBE FM', 'una caja de ritmos para beats rotos, para VIBE FM')}</div>
 <div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.1</div></div>
 {shot('stage')}
-<div class="credit"><b>DARK FUNK DURCAL DESIGN · {T('BUILT AT', 'CONSTRUIDO EN')} POLARIS SOUND LAB</b><br>Mérida, Yucatán, México<br>
+<div class="credit"><b>DARK FUNK DURCAL DESIGN · {T('BUILT AT', 'CONSTRUIDO EN')} POLARIS SOUND LAB</b><br>Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
 {T('Free and open source (AGPL-3.0). 92 sounds, every one CC0 or public domain.', 'Gratis y de código abierto (AGPL-3.0). 92 sonidos, todos CC0 o dominio público.')}<br><br>
 <a class="donate" href="{DON}">♥ {T('DONATE', 'DONAR')} · PayPal drophlex@gmail.com</a></div>'''))

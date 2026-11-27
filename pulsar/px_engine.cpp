@@ -1,6 +1,6 @@
 // PULSAR · VIBE FM: the engine of the web version and the plug-in (engine/pulsar.h, unchanged) behind a small C API for the
 // Vibe (main.c). Built freestanding (no libc, no heap, no exceptions); memset / memcpy come from the VIBE FM SDK.
-// a drum machine for broken beats · Dark Funk Durcal design · Polaris Sound Lab · Mérida · AGPL-3.0-or-later
+// a drum machine for broken beats · Dark Funk Durcal design · Polaris Sound Lab · Yucatán · AGPL-3.0-or-later
 #include "../engine/pulsar.h"
 #include "px_engine.h"
 #include "pulsar_tables.h"
