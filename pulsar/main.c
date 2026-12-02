@@ -461,7 +461,7 @@ void vibe_on_event(const vibe_event *e)
   case VIBE_EV_ENCODER:
     if (e->id <= VE_4) knob(e->id, e->value);
     else if (e->id == VE_A) { static float a; a += e->value; int dd = (int)a; a -= (float)dd;
-      if (dd) { if (page == PG_SEQ) { int L = trk(edit_slot(), sel)->len; step = ((step + dd) % L + L) % L; } else if (shift) load((style + dd + PX_NSTY * 8) % PX_NSTY, 0, 1); else sel = (sel + dd + 160) & 15; } }
+      if (dd) { if (page == PG_SEQ && shift) sel = (sel + dd + 160) & 15; else if (page == PG_SEQ) { int L = trk(edit_slot(), sel)->len; step = ((step + dd) % L + L) % L; } else if (shift) load((style + dd + PX_NSTY * 8) % PX_NSTY, 0, 1); else sel = (sel + dd + 160) & 15; } }
     else if (e->id == VE_B) { static float b; b += e->value; int dd = (int)b; b -= (float)dd; if (!dd) break;
       if (page == PG_SEQ) seq_knob(Q_VEL, dd); else if (shift) setp(G_BPM, vd_clamp(pv[G_BPM] + dd, 40, 240)); else sound_step(dd); }
     else if (e->id == VE_DATA) { static float c; c += e->value; int dd = (int)c; c -= (float)dd; if (!dd) break;
@@ -757,7 +757,7 @@ static const char *const HELP_ROWS[] = {
   "PADS", "play the 16 tracks", "KEYS", "the tracks too", "A / B", "track / its sound", "DATA", "the pattern", "SHIFT + A", "the style",
   "ENTER", "A / B variation", "ENC 1-4", "values shown", "SHIFT+ENC", "second row", "F1-F6", "page actions",
   "TRICKS page", "pads = 16 tricks", "SHIFT+PAD", "latch a trick", "MIX page", "pads = mutes", "SEQ page", "pads = steps",
-  "REC", "pads write steps", "PLAY/STOP", "own (DAW tempo)", "SHIFT+STOP", "tricks off", "MENU", "credits, donate" };
+  "REC", "pads write steps", "PLAY/STOP", "own (DAW tempo)", "SHIFT+STOP", "tricks off", "MENU", "credits, donate", "SEQ: A / B", "step / velocity", "SEQ: SHIFT+A", "the track", "SEQ: ENTER", "step on / off" };
 static void spaced(const char *s, char *o) { int j = 0; for (int i = 0; s[i] && j < 60; i++) { o[j++] = s[i]; if (s[i + 1]) o[j++] = ' '; } o[j] = 0; }
 static void draw_about(void)
 {
