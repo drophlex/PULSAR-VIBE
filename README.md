@@ -46,7 +46,7 @@ It runs in your DAW through VIBE FM VST, in the browser (the Playground) and on 
 |---|---|
 | **PADS** | the 16 tracks · TRICKS: the tricks (SHIFT: latch) · MIX: mutes (SHIFT: solo) · SEQ: the steps |
 | **KEYS** | the tracks too (C = track 1); MIDI channel 10's drum notes play their track |
-| **A / B / DATA** | the track / its sound / the pattern · SHIFT + A: the style · SHIFT + B: tempo |
+| **A / B / DATA** | the track / its sound / the pattern · SHIFT + A: the style · SHIFT + B: tempo · **SEQ page:** A the step, B its velocity, SHIFT + A the track, ENTER the step on / off – the whole sequencer works without pads |
 | **ENTER** | A / B variation (SEQ: the step on / off) · held: FOCUS |
 | **Encoders 1–4** | the four values shown (SHIFT: the second row) |
 | **F1–F6** | the page's actions: NEW · VARY · A / B · FILL · DROP · UNDO on PLAY |

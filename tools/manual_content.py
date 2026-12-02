@@ -11,7 +11,7 @@ def build(T, shot, table):
     P = []
     P.append(('cover', f'''
 <div><h1>PULSAR</h1><div class="tag">{T('a drum machine for broken beats, for VIBE FM', 'una caja de ritmos para beats rotos, para VIBE FM')}</div>
-<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.1</div></div>
+<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.1.2</div></div>
 {shot('stage')}
 <div class="credit"><b>DARK FUNK DURCAL DESIGN · {T('BUILT AT', 'CONSTRUIDO EN')} POLARIS SOUND LAB</b><br>Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
@@ -42,7 +42,7 @@ Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
 {table([T('Control', 'Control'), T('What it does', 'Qué hace')], [
  ['Pads', T('the 16 tracks (velocity; NOTE REPEAT on TRICKS) · TRICKS page: the 16 tricks · MIX: mutes (SHIFT: solo) · SEQ: the steps', 'las 16 pistas (velocidad; NOTE REPEAT en TRICKS) · página TRICKS: los 16 trucos · MIX: mutes (SHIFT: solo) · SEQ: los pasos')],
  [T('Keys', 'Teclas'), T('the tracks too (C = track 1); MIDI channel 10’s drum notes play their track', 'también las pistas (Do = pista 1); las notas de batería del canal 10 tocan su pista')],
- ['A', T('the track · SHIFT + A: the style · SEQ: the step', 'la pista · SHIFT + A: el estilo · SEQ: el paso')],
+ ['A', T('the track · SHIFT + A: the style · SEQ: the step (SHIFT + A: the track – no pads needed)', 'la pista · SHIFT + A: el estilo · SEQ: el paso (SHIFT + A: la pista – sin necesidad de pads)')],
  ['B', T('the track’s sound, through all 92 · SHIFT + B: tempo · SEQ: velocity', 'el sonido de la pista, entre los 92 · SHIFT + B: tempo · SEQ: velocidad')],
  ['DATA · ENTER', T('the pattern · A / B variation (SEQ: the step on / off)', 'el patrón · variación A / B (SEQ: el paso on / off)')],
  [T('Encoders 1–4', 'Perillas 1–4'), T('the four values shown · SHIFT: the second row', 'los cuatro valores · SHIFT: la segunda fila')],

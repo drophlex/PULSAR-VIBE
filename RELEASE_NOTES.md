@@ -1,5 +1,7 @@
 **PULSAR 1.1 · a native Vibe for VIBE FM.** New in 1.1: the original PULSAR look – the LIVE view's 16 channel strips with their faders and pads, the step row, the tricks, cyan on deep night blue – on the screen and the stage.
 
+**New in 1.1.2 – the sequencer from the knobs:** on the SEQ page, SHIFT + A now picks the track, so with A (the step), B (its velocity) and ENTER (on / off) the whole sequencer works without pads – on the VIBE box and in the plug-in. HOME lists the SEQ controls.
+
  A drum machine for broken beats: 12 styles x 12 patterns with B and fill, 16 tricks, 92 CC0 sounds.
 
 - `pulsar.zip`: drop it onto the VIBE FM VST window.
