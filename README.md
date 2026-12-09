@@ -19,6 +19,10 @@ Big beat, braindance, drill'n'bass, jungle and every broken rhythm in between �
 
 It runs in your DAW through VIBE FM VST, in the browser (the Playground) and on the VIBE FM hardware – the same `.wasm`. The engine is the one of the [web version and the VST3 / AU plug-in](https://github.com/drophlex/PULSAR); the styles and patterns are the web version's own generators (the DFD LIVE LAB's six families and six classics).
 
+> **🏆 PULSAR is in the VIBE Box Challenge.** Voting on The Firmware Hub runs **19–26 December 2026**: [vote for it here](https://thefirmwarehub.com/lab/#contest) – one hub account, one vote (a link by mail, no password). Like it already? Give it a ♡ on [its card](https://thefirmwarehub.com/platform/#instruments) and tell a friend who makes music.
+>
+> **🏆 PULSAR participa en el VIBE Box Challenge.** La votación en The Firmware Hub es del **19 al 26 de diciembre de 2026**: [vota aquí](https://thefirmwarehub.com/lab/#contest) – una cuenta del hub, un voto (un enlace por correo, sin contraseña).
+
 ## ⚡ Quick start
 
 1. Download `pulsar.zip` from the [latest release](https://github.com/drophlex/PULSAR-VIBE/releases/latest).
