@@ -500,6 +500,13 @@ void vibe_on_event(const vibe_event *e)
   case VIBE_EV_PEDAL: if (e->id == VIBE_PEDAL_SWITCH) { int pg = page; page = PG_PLAY; soft_press(3, e->down); page = pg; } break;
   case VIBE_EV_TOUCH:
     if (e->id == VIBE_TOUCH_DOWN && VIBE_TOUCH_Y(e) < 34) { int p = VIBE_TOUCH_X(e) / 80; if (p >= 0 && p < 6) page = p; }
+    else if (e->id == VIBE_TOUCH_DOWN && VIBE_TOUCH_Y(e) < 60) {   /* 1.1.3 (README: Touch): the info row as drawn – style, pattern, A / B, PLAY */
+      int x = VIBE_TOUCH_X(e);
+      if (x >= 405) play_toggle();
+      else if (x >= 372) select_var(!var_b);
+      else if (x < 170) load((style + 1) % PX_NSTY, patn, 1);
+      else if (x < 330) load(style, (patn + 1) % PX_NPAT, 0);
+      mark_save(); }
     else if (e->id == VIBE_TOUCH_DOWN && (page == PG_PLAY || page == PG_MIX || page == PG_SEQ) && VIBE_TOUCH_Y(e) >= 62 && VIBE_TOUCH_Y(e) < 178 && VIBE_TOUCH_X(e) >= 36) {
       int s = (VIBE_TOUCH_X(e) - 36) / 27, t = (VIBE_TOUCH_Y(e) - 62) * 16 / 116; if (s >= 0 && s < 16 && t >= 0 && t < 16) { sel = t; step = s; px_step *x = stp(edit_slot(), t, s); x->vel = x->vel ? 0 : 100; push(edit_slot()); mark_save(); } }
     break;
@@ -733,6 +740,7 @@ static void draw_knobs(void)                 /* the original's knobs: a ring wit
     int x = k * 120, a = KNOB[page][k + (shift ? 4 : 0)], bq = KNOB[page][k + (shift ? 0 : 4)];
     char nm[40], v[40], n2[40], v2[40]; float fr, fr2;
     knob_info(a, nm, v, &fr); knob_info(bq, n2, v2, &fr2);
+    if (fr >= 0) vibe_led_ring(VE_1 + k, vd_clamp(fr, 0, 1), 0);   /* 1.1.3 (SDK 29): a remote's knob turns to it */
     for (int j = 0; nm[j]; j++) if (nm[j] >= 'a' && nm[j] <= 'z') nm[j] = (char)(nm[j] - 32);
     for (int j = 0; n2[j]; j++) if (n2[j] >= 'a' && n2[j] <= 'z') n2[j] = (char)(n2[j] - 32);
     { int L = (int)strlen(nm); while (L > 3 && vg_text_width(nm, VG_SMALL) > 60) nm[--L] = 0; L = (int)strlen(v); while (L > 3 && vg_text_width(v, strlen(v) > 7 ? VG_MED : VG_BIG) > 62) v[--L] = 0; }
@@ -749,6 +757,8 @@ static void draw_knobs(void)                 /* the original's knobs: a ring wit
     if (k == 0) vibe_link_page(PG_NAME[page]);
     { char ln[12], lv[12]; int j; for (j = 0; j < 11 && nm[j]; j++) ln[j] = nm[j]; ln[j] = 0; for (j = 0; j < 11 && v[j]; j++) lv[j] = v[j]; lv[j] = 0; vibe_link_encoder(VE_1 + k, ln, lv); }
   }
+  if (page != PG_SEQ) vibe_led_ring(VE_A, sel / 15.0f, 0);          /* A = the track, DATA = the pattern */
+  vibe_led_ring(VE_DATA, PX_NPAT > 1 ? patn / (float)(PX_NPAT - 1) : 0, 0);
   for (int f = 0; f < 6; f++) { int x = f * 80, lit = soft_lit(f);
     vg_round(x + 3, 286, 74, 30, 7, lit ? C_CYAN : C_BTN); if (!lit) vg_frame(x + 3, 286, 74, 30, 1, C_LINE2);
     vg_text(SOFT[page][f], x + 40, 293, VG_BOLD, lit ? C_BG : C_TXT, VG_CENTER); }
