@@ -1,4 +1,6 @@
-**PULSAR 1.1 · a native Vibe for VIBE FM.** New in 1.1: the original PULSAR look – the LIVE view's 16 channel strips with their faders and pads, the step row, the tricks, cyan on deep night blue – on the screen and the stage.
+**PULSAR 1.2 · a native Vibe for VIBE FM.** New in 1.2: a new face, in the Polaris Sound Lab design language – graphite panels on a fine grid, square edges and hairlines, one colour per page (PLAY orange, SOUND cyan, SPACE violet, TRICKS gold, MIX lime, SEQ pink), numbered tabs, knobs and tricks, FIG. labels, faders with a scale and each track's colour on its strip, and a stage to match. Only the picture changed: the engine, the controls, the touch areas and the sound are exactly as in 1.1.3.
+
+**In 1.1:** the original PULSAR look – the LIVE view's 16 channel strips with their faders and pads, the step row, the tricks, cyan on deep night blue – on the screen and the stage.
 
 **New in 1.1.3 – touch and the remote's knobs:** tap what you see – the tabs open their page; in the row under them, the style and the pattern step to the next, A / B switches the variation and PLAY / STOP starts it; a tap on a step in the grid switches it, as before. The knobs report where they stand (vibe_led_ring, SDK 29), so on the VIBE's iPad page the knobs and rings turn along with the values. Built with the current VIBE FM SDK.
 

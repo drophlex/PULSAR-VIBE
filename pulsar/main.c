@@ -25,17 +25,19 @@ char *strcpy(char *d, const char *s);
 
 VIBE_PARALLEL_AUDIO
 
-#define VERSION "1.1.1"
-/* the original PULSAR palette (the web version and the plug-in): deep night blue, slate panels, cyan, the role colours */
-#define C_BG     0x0B0D12
-#define C_NIGHT  0x0E1117
-#define C_PANEL  0x141820
-#define C_BTN    0x181D27
-#define C_LINE   0x232A37
-#define C_LINE2  0x2F3848
-#define C_DIM    0x6B7385
-#define C_TXT    0xE6EAF0
-#define C_TXT2   0xA8B0C0
+#define VERSION "1.2.0"
+/* 1.2 (Polaris identity): graphite and paper white, square panels, a hairline grid, one accent per page; the role
+   colours stay – they are the tracks' identity */
+#define C_BG     0x0A0A0B
+#define C_NIGHT  0x101012
+#define C_PANEL  0x151517
+#define C_BTN    0x1B1B1E
+#define C_LINE   0x29292D
+#define C_LINE2  0x3D3D43
+#define C_DIM    0x7C7C82
+#define C_TXT    0xF2F2EE
+#define C_TXT2   0xB8B8B3
+#define C_GRID   0x121214
 #define C_HOT    0xFF5A36
 #define C_CYAN   0x3ED6EA
 #define C_LIME   0xC6FF3D
@@ -225,7 +227,8 @@ static int load_saved(void)
 /* ---------------------------------------------------------------------------------------------- pages */
 enum { PG_PLAY, PG_SOUND, PG_SPACE, PG_TRICKS, PG_MIX, PG_SEQ };
 static const char *const PG_NAME[6] = { "PLAY", "SOUND", "SPACE", "TRICKS", "MIX", "SEQ" };
-static const uint32_t PG_COL[6] = { C_CYAN, C_CYAN, C_CYAN, C_CYAN, C_CYAN, C_CYAN };   /* one accent, as the original */
+static const uint32_t PG_COL[6] = { C_HOT, C_CYAN, C_VIOLET, C_GOLD, C_LIME, C_PINK };   /* 1.2: one accent per page */
+#define ACC (PG_COL[page])
 static const char *const SOFT[6][6] = {
   { "NEW", "VARY", "A / B", "FILL", "DROP", "UNDO" },
   { "TRACK <", "TRACK >", "SOUND <", "SOUND >", "MUTE", "SOLO" },
@@ -650,25 +653,33 @@ static void abbrev(int t, char *o)            /* a strip's name in 4 letters: KI
   if (sp > 0 && s[sp + 1] && !s[sp + 2]) { int j = 0; for (int i = 0; i < sp && j < 3; i++) if (i == 0 || (s[i] != 'A' && s[i] != 'E' && s[i] != 'I' && s[i] != 'O' && s[i] != 'U')) o[j++] = s[i]; o[j++] = s[sp + 1]; o[j] = 0; return; }
   for (int i = 0; s[i] && n < 6; i++) if (s[i] != ' ') o[n++] = s[i]; o[n] = 0;
 }
+/* 1.2: the Polaris frame – a hairline grid, registration marks, FIG. labels */
+static void grid_bg(int w, int h, int step)
+{
+  for (int x = step; x < w; x += step) vg_rect(x, 0, 1, h, C_GRID);
+  for (int y = step; y < h; y += step) vg_rect(0, y, w, 1, C_GRID);
+}
+static void regmark(int x, int y, uint32_t c) { vg_rect(x - 5, y, 11, 1, c); vg_rect(x, y - 5, 1, 11, c); }
 static void draw_tabs(void)
 {
-  vg_rect(0, 0, 480, 32, C_NIGHT);
-  for (int p = 0; p < 6; p++) { int x = p * 80;
-    if (p == page) { vg_round(x + 6, 4, 68, 24, 7, C_CYAN); vg_text(PG_NAME[p], x + 40, 8, VG_BOLD, C_BG, VG_CENTER); }
-    else vg_text(PG_NAME[p], x + 40, 8, VG_BOLD, C_DIM, VG_CENTER); }
-  vg_rect(0, 32, 480, 1, C_LINE);
+  vg_rect(0, 0, 480, 30, C_NIGHT);
+  for (int p = 0; p < 6; p++) { int x = p * 80; char b[16]; b[0] = '0'; b[1] = (char)('1' + p); b[2] = ' '; b[3] = 0; cat(b, PG_NAME[p]);
+    if (p == page) { vg_rect(x, 0, 80, 30, ACC); vg_text(b, x + 40, 7, VG_BOLD, C_BG, VG_CENTER); }
+    else { vg_text(b, x + 40, 7, VG_BOLD, C_DIM, VG_CENTER); if (p > 0 && p != page + 1) vg_rect(x, 8, 1, 14, C_LINE2); } }
+  vg_rect(0, 30, 480, 2, ACC);
 }
 static void draw_header(void)
 {
   draw_tabs();
   char b[48], n[12];
-  vg_text(PX_STY_NAME[style], 10, 39, VG_MED, C_TXT, VG_LEFT);
+  vg_rect(0, 36, 4, 22, ACC);
+  vg_text(PX_STY_NAME[style], 12, 39, VG_MED, C_TXT, VG_LEFT);
   vg_text(PX_PAT_NAME[style][patn], 190, 39, VG_MED, C_TXT2, VG_LEFT);
-  const float *tl = px_tele(); vg_ftoa(tl[1], 0, n); strcpy(b, n); vg_text(b, 372, 37, VG_BIG, C_CYAN, VG_RIGHT);
+  const float *tl = px_tele(); vg_ftoa(tl[1], 0, n); strcpy(b, n); vg_text(b, 372, 37, VG_BIG, ACC, VG_RIGHT);
   vg_text(a_cur == 2 ? "FILL" : a_cur == 1 ? "B" : "A", 380, 39, VG_MED, a_cur == 2 ? C_GOLD : C_TXT, VG_LEFT);
   uint32_t pc = rec ? C_PINK : a_playing ? C_LIME : C_LINE2;
-  vg_round(414, 37, 60, 20, 6, C_BTN); vg_frame(414, 37, 60, 20, 1, pc);
-  vg_text(rec ? "REC" : a_playing ? "PLAY" : "STOP", 444, 39, VG_BOLD, rec ? C_PINK : a_playing ? C_LIME : C_DIM, VG_CENTER);
+  if (rec || a_playing) vg_rect(414, 37, 60, 20, pc); else { vg_rect(414, 37, 60, 20, C_BTN); vg_frame(414, 37, 60, 20, 1, pc); }
+  vg_text(rec ? "REC" : a_playing ? "PLAY" : "STOP", 444, 39, VG_BOLD, rec || a_playing ? C_BG : C_DIM, VG_CENTER);
 }
 /* the LIVE view: 16 channel strips – the name in its colour, the fader, the pad that lights with every hit, MUTE */
 static void draw_strips(int x0, int y0, int sw, int h, int big)
@@ -676,18 +687,20 @@ static void draw_strips(int x0, int y0, int sw, int h, int big)
   const float *tl = px_tele();
   for (int t = 0; t < 16; t++) {
     int x = x0 + t * sw, s = t == sel, off = mute[t] || pv[TXID(t, XT_ROUTE)] > 3.5f; uint32_t c = tcol(t);
-    vg_round(x + 1, y0, sw - 2, h, big ? 9 : 5, C_PANEL); vg_frame(x + 1, y0, sw - 2, h, 1, s ? C_CYAN : C_LINE);
+    vg_rect(x + 1, y0, sw - 2, h, s ? vg_mix(C_PANEL, c, 0.10f) : C_PANEL); vg_frame(x + 1, y0, sw - 2, h, 1, s ? ACC : C_LINE);
+    vg_rect(x + 1, y0, sw - 2, 2, off ? C_LINE2 : c);                                   /* the track's colour, as a rule */
     char nm[12]; if (big) { const char *k = PX_KIT_NAME[style][t]; int j = 0; for (; k[j] && j < 9; j++) nm[j] = k[j]; nm[j] = 0; } else abbrev(t, nm);
-    vg_text(nm, x + sw / 2, y0 + (big ? 8 : 2 + (t & 1) * 12), big ? VG_BOLD : VG_SMALL, off ? C_DIM : c, VG_CENTER);
+    vg_text(nm, x + sw / 2, y0 + (big ? 8 : 3 + (t & 1) * 12), big ? VG_BOLD : VG_SMALL, off ? C_DIM : s ? C_TXT : vg_mix(c, C_TXT, 0.25f), VG_CENTER);
     int fy0 = y0 + (big ? 34 : 32), fh = h - (big ? 34 + 96 : 32 + 30), fx = x + sw / 2;
-    vg_rect(fx - 1, fy0, 3, fh, C_LINE2);
+    vg_rect(fx, fy0, 1, fh, C_LINE2);
+    for (int g = 0; g <= 4; g++) vg_rect(fx - (big ? 6 : 3), fy0 + g * fh / 4, big ? 4 : 2, 1, C_LINE2);   /* fader scale */
     float lv = pv[TPID(t, T_LEVEL)]; int ky = fy0 + (int)((1 - lv) * fh);
-    vg_rect(fx - (big ? 2 : 1), ky, big ? 5 : 3, fy0 + fh - ky, off ? C_LINE2 : c);
-    vg_circle((float)fx + 0.5f, (float)ky, big ? 7.0f : 4.0f, off ? C_DIM : c);
+    vg_rect(fx - (big ? 1 : 0), ky, big ? 3 : 2, fy0 + fh - ky, off ? C_LINE2 : c);
+    vg_rect(fx - (big ? 9 : 5), ky - (big ? 3 : 2), big ? 19 : 11, big ? 6 : 4, off ? C_DIM : s ? C_TXT : c);   /* a square cap */
     float f = vd_clamp(tl[32 + t] * 3 + pad_flash[t], 0, 1);
     int py = fy0 + fh + (big ? 14 : 6), ps = big ? sw - 12 : sw - 8;
-    vg_round(x + (sw - ps) / 2, py, ps, big ? 40 : 14, big ? 8 : 3, off ? C_BTN : vg_mix(C_BTN, c, 0.12f + 0.88f * f));
-    if (big) { vg_round(x + 5, py + 48, sw - 10, 22, 5, mute[t] ? C_PINK : C_BTN); vg_frame(x + 5, py + 48, sw - 10, 22, 1, C_LINE2);
+    vg_rect(x + (sw - ps) / 2, py, ps, big ? 40 : 14, off ? C_BTN : vg_mix(C_BTN, c, 0.12f + 0.88f * f));
+    if (big) { if (mute[t]) vg_rect(x + 5, py + 48, sw - 10, 22, C_PINK); else { vg_rect(x + 5, py + 48, sw - 10, 22, C_BTN); vg_frame(x + 5, py + 48, sw - 10, 22, 1, C_LINE2); }
       vg_text(solo[t] ? "SOLO" : "MUTE", x + sw / 2, py + 52, VG_SMALL, mute[t] ? C_BG : solo[t] ? C_LIME : C_TXT2, VG_CENTER); }
     else if (mute[t] || solo[t]) vg_text(mute[t] ? "M" : "S", x + sw / 2, py + 16, VG_SMALL, mute[t] ? C_PINK : C_LIME, VG_CENTER);
   }
@@ -698,19 +711,20 @@ static void draw_steprow(int x0, int y0, int sw, int h, int big)
   const float *tl = px_tele(); px_track *k = trk(edit_slot(), sel); int L = k->len ? k->len : 16, ph = (int)tl[16 + sel]; uint32_t c = tcol(sel);
   for (int s = 0; s < 16; s++) {
     int x = x0 + s * sw, on = s < L && k->s[s].vel;
-    uint32_t col = s >= L ? C_NIGHT : on ? vg_mix(C_BTN, c == ROLE_COL[4] ? C_GOLD : c, 0.4f + 0.6f * k->s[s].vel / 127.0f) : C_BTN;
-    vg_round(x + 2, y0, sw - 4, h, big ? 7 : 4, col);
+    uint32_t col = s >= L ? C_NIGHT : on ? vg_mix(C_BTN, c == ROLE_COL[4] ? C_GOLD : c, 0.4f + 0.6f * k->s[s].vel / 127.0f) : ((s / 4) & 1 ? C_BTN : C_PANEL);
+    vg_rect(x + 2, y0, sw - 4, h, col); if (!on && s < L) vg_frame(x + 2, y0, sw - 4, h, 1, C_LINE);
     if (a_playing && s == ph) vg_frame(x + 2, y0, sw - 4, h, 2, C_TXT);
-    if (page == PG_SEQ && s == step) vg_frame(x + 1, y0 - 1, sw - 2, h + 2, 2, C_CYAN);
+    if (page == PG_SEQ && s == step) vg_frame(x + 1, y0 - 1, sw - 2, h + 2, 2, ACC);
     if ((k->s[s].rat & 15) > 1 && on) for (int j = 1; j < (k->s[s].rat & 15); j++) vg_rect(x + 2 + j * (sw - 4) / (k->s[s].rat & 15), y0 + 3, 1, h - 6, C_BG);
     if (big) { char n[4]; vg_itoa(s + 1, n); vg_text(n, x + sw / 2, y0 + h - 18, VG_SMALL, on ? C_BG : C_DIM, VG_CENTER); }
   }
 }
 static void draw_trickbtn(int x, int y, int w, int h, int i, int on, int big)
 {
-  vg_round(x, y, w, h, 7, on ? C_CYAN : C_BTN); vg_frame(x, y, w, h, 1, on ? C_CYAN : C_LINE2);
+  uint32_t ac = big ? C_GOLD : ACC;
+  if (on) vg_rect(x, y, w, h, ac); else { vg_rect(x, y, w, h, C_BTN); vg_frame(x, y, w, h, 1, C_LINE2); }
   vg_text(TRICK[i], x + w / 2, y + (big ? 7 : h / 2 - 12), w < 60 ? VG_SMALL : VG_BOLD, on ? C_BG : C_TXT, VG_CENTER);
-  char n[4]; vg_itoa(i + 1, n); vg_text(n, x + w / 2, y + (big ? 24 : h / 2 + 3), VG_SMALL, on ? C_BG : C_DIM, VG_CENTER);
+  char n[4]; n[0] = (char)('0' + (i + 1) / 10); n[1] = (char)('0' + (i + 1) % 10); n[2] = 0; vg_text(n, x + w / 2, y + (big ? 24 : h / 2 + 3), VG_SMALL, on ? C_BG : C_DIM, VG_CENTER);
 }
 static void draw_main(void)
 {
@@ -719,15 +733,16 @@ static void draw_main(void)
     return; }
   if (page == PG_SOUND || page == PG_SPACE) {
     uint32_t c = tcol(sel); char b[40], n[6];
-    vg_round(8, 60, 464, 118, 10, C_PANEL);
-    vg_itoa(sel + 1, n); strcpy(b, n); cat(b, "  \xC2\xB7  "); cat(b, PX_KIT_NAME[style][sel]); vg_text(b, 20, 66, VG_BIG, c, VG_LEFT);
+    vg_rect(8, 62, 464, 116, C_PANEL); vg_frame(8, 62, 464, 116, 1, C_LINE); vg_rect(8, 62, 4, 116, c);
+    vg_text(page == PG_SOUND ? "FIG.02 - THE SOUND" : "FIG.03 - THE SPACE", 462, 68, VG_SMALL, C_DIM, VG_RIGHT);
+    vg_itoa(sel + 1, n); strcpy(b, n); cat(b, "  \xC2\xB7  "); cat(b, PX_KIT_NAME[style][sel]); vg_text(b, 22, 66, VG_BIG, c, VG_LEFT);
     static const char *const ERA[5] = { "CLEAN", "12-BIT 26K", "12-BIT 40K", "8-BIT 28K", "16-BIT PUNCH" };
     strcpy(b, (int)pv[TPID(sel, T_MODE)] == 2 ? "BREAK  \xC2\xB7  " : (int)pv[TPID(sel, T_MODE)] == 1 ? "SAMPLE  \xC2\xB7  " : "SYNTH  \xC2\xB7  "); cat(b, snd_name(sel));
-    vg_text(b, 20, 96, VG_SMALL, C_TXT2, VG_LEFT);
+    vg_text(b, 22, 96, VG_SMALL, C_TXT2, VG_LEFT);
     static const char *const ROLE[6] = { "KICK", "SNARE", "HAT", "PERC", "BREAK", "CYMBAL" };
-    vg_round(20, 120, 96, 22, 6, C_BTN); vg_frame(20, 120, 96, 22, 1, C_CYAN); vg_text(ERA[(int)pv[TPID(sel, T_ERA)] % 5], 68, 123, VG_SMALL, C_CYAN, VG_CENTER);
-    vg_round(122, 120, 64, 22, 6, C_BTN); vg_frame(122, 120, 64, 22, 1, C_LINE2); vg_text(ROLE[(int)pv[TPID(sel, T_ROLE)] % 6], 154, 123, VG_SMALL, C_TXT2, VG_CENTER);
-    if (mute[sel] || solo[sel]) vg_text(mute[sel] ? "MUTED" : "SOLO", 20, 150, VG_BOLD, mute[sel] ? C_PINK : C_LIME, VG_LEFT);
+    vg_rect(22, 120, 96, 22, ACC); vg_text(ERA[(int)pv[TPID(sel, T_ERA)] % 5], 70, 123, VG_SMALL, C_BG, VG_CENTER);
+    vg_rect(124, 120, 64, 22, C_BTN); vg_frame(124, 120, 64, 22, 1, C_LINE2); vg_text(ROLE[(int)pv[TPID(sel, T_ROLE)] % 6], 156, 123, VG_SMALL, C_TXT2, VG_CENTER);
+    if (mute[sel] || solo[sel]) vg_text(mute[sel] ? "MUTED" : "SOLO", 22, 150, VG_BOLD, mute[sel] ? C_PINK : C_LIME, VG_LEFT);
     draw_steprow(218, 128, 15, 30, 0);
     return;
   }
@@ -744,12 +759,14 @@ static void draw_knobs(void)                 /* the original's knobs: a ring wit
     for (int j = 0; nm[j]; j++) if (nm[j] >= 'a' && nm[j] <= 'z') nm[j] = (char)(nm[j] - 32);
     for (int j = 0; n2[j]; j++) if (n2[j] >= 'a' && n2[j] <= 'z') n2[j] = (char)(n2[j] - 32);
     { int L = (int)strlen(nm); while (L > 3 && vg_text_width(nm, VG_SMALL) > 60) nm[--L] = 0; L = (int)strlen(v); while (L > 3 && vg_text_width(v, strlen(v) > 7 ? VG_MED : VG_BIG) > 62) v[--L] = 0; }
-    vg_round(x + 5, 182, 110, 96, 9, C_PANEL);
+    vg_rect(x + 5, 182, 110, 96, C_PANEL); vg_frame(x + 5, 182, 110, 96, 1, C_LINE);
+    { char ix[4]; ix[0] = '0'; ix[1] = (char)('1' + k + (shift ? 4 : 0)); ix[2] = 0; vg_text(ix, x + 10, 184, VG_SMALL, shift ? C_GOLD : ACC, VG_LEFT); }
     float cx = x + 30.0f, cy = 214, f = fr < 0 ? 0 : vd_clamp(fr, 0, 1);
     vg_circle(cx, cy, 16, C_LINE2); vg_circle(cx, cy, 13, C_PANEL);
     for (int s = 0; s <= 20; s++) { float aa = 0.375f + 0.75f * s / 20.0f; if (s / 20.0f > f || fr < 0) break;
-      vg_circle(cx + 14.5f * vd_sin(aa + 0.25f), cy + 14.5f * vd_sin(aa), 1.8f, C_CYAN); }
-    { float aa = 0.375f + 0.75f * f; vg_line(cx, cy, cx + 10 * vd_sin(aa + 0.25f), cy + 10 * vd_sin(aa), 2, C_TXT); }
+      vg_circle(cx + 14.5f * vd_sin(aa + 0.25f), cy + 14.5f * vd_sin(aa), 1.8f, ACC); }
+    { float aa = 0.375f + 0.75f * f; vg_line(cx, cy, cx + 10 * vd_sin(aa + 0.25f), cy + 10 * vd_sin(aa), 2, C_TXT);
+      vg_rect(x + 13, 238, 94, 1, C_LINE);  }
     vg_text(nm, x + 52, 194, VG_SMALL, C_TXT2, VG_LEFT);
     vg_text(v, x + 52, 210, strlen(v) > 7 ? VG_MED : VG_BIG, C_TXT, VG_LEFT);
     vg_text(n2, x + 13, 244, VG_SMALL, C_DIM, VG_LEFT);
@@ -760,7 +777,7 @@ static void draw_knobs(void)                 /* the original's knobs: a ring wit
   if (page != PG_SEQ) vibe_led_ring(VE_A, sel / 15.0f, 0);          /* A = the track, DATA = the pattern */
   vibe_led_ring(VE_DATA, PX_NPAT > 1 ? patn / (float)(PX_NPAT - 1) : 0, 0);
   for (int f = 0; f < 6; f++) { int x = f * 80, lit = soft_lit(f);
-    vg_round(x + 3, 286, 74, 30, 7, lit ? C_CYAN : C_BTN); if (!lit) vg_frame(x + 3, 286, 74, 30, 1, C_LINE2);
+    if (lit) vg_rect(x + 3, 286, 74, 30, ACC); else { vg_rect(x + 3, 286, 74, 30, C_BTN); vg_frame(x + 3, 286, 74, 30, 1, C_LINE2); }
     vg_text(SOFT[page][f], x + 40, 293, VG_BOLD, lit ? C_BG : C_TXT, VG_CENTER); }
 }
 static const char *const HELP_ROWS[] = {
@@ -771,16 +788,19 @@ static const char *const HELP_ROWS[] = {
 static void spaced(const char *s, char *o) { int j = 0; for (int i = 0; s[i] && j < 60; i++) { o[j++] = s[i]; if (s[i + 1]) o[j++] = ' '; } o[j] = 0; }
 static void draw_about(void)
 {
-  vg_clear(C_BG); char sp[64];
+  vg_clear(C_BG); grid_bg(480, 320, 24); char sp[64];
+  vg_rect(0, 0, 480, 6, C_HOT);
+  vg_text("FIG.00 - ABOUT", 16, 16, VG_SMALL, C_DIM, VG_LEFT); vg_text("VERSION " VERSION, 464, 16, VG_SMALL, C_DIM, VG_RIGHT);
   spaced("PULSAR", sp); vg_text(sp, 240, 40, VG_BIG | VG_X2, C_TXT, VG_CENTER);
-  vg_text("a drum machine for broken beats  -  version " VERSION, 240, 100, VG_SMALL, C_DIM, VG_CENTER);
-  vg_text("DARK FUNK DURCAL DESIGN", 240, 136, VG_MED, C_TXT, VG_CENTER);
-  vg_text("BUILT AT POLARIS SOUND LAB", 240, 158, VG_MED, C_TXT, VG_CENTER);
-  text_es("M\xC3\x89RIDA, YUCAT\xC3\x81N, M\xC3\x89XICO", 240, 182, VG_MED, C_TXT, VG_CENTER);
-  vg_text("Instagram @polaris.sound.lab  -  YouTube PolarisSoundLab", 240, 210, VG_SMALL, C_CYAN, VG_CENTER);
-  vg_round(110, 232, 260, 32, 8, C_GOLD); vg_text("DONATE  -  PayPal: drophlex@gmail.com", 240, 240, VG_BOLD, C_BG, VG_CENTER);
-  vg_text("92 sounds, CC0 / public domain  -  free and open source (AGPL-3.0)", 240, 276, VG_SMALL, C_DIM, VG_CENTER);
-  vg_text("MENU or RETURN closes", 240, 298, VG_SMALL, C_DIM, VG_CENTER);
+  vg_text("a drum machine for broken beats", 240, 96, VG_SMALL, C_TXT2, VG_CENTER);
+  vg_rect(40, 122, 400, 1, C_LINE2); regmark(40, 122, C_DIM); regmark(440, 122, C_DIM);
+  vg_text("DARK FUNK DURCAL DESIGN", 240, 134, VG_MED, C_TXT, VG_CENTER);
+  vg_text("BUILT AT POLARIS SOUND LAB", 240, 156, VG_MED, C_TXT, VG_CENTER);
+  text_es("YUCAT\xC3\x81N, M\xC3\x89XICO", 240, 178, VG_MED, C_HOT, VG_CENTER);
+  vg_text("Instagram @polaris.sound.lab  -  YouTube PolarisSoundLab", 240, 206, VG_SMALL, C_TXT2, VG_CENTER);
+  vg_rect(100, 230, 280, 32, C_GOLD); vg_text("DONATE  -  PayPal: drophlex@gmail.com", 240, 238, VG_BOLD, C_BG, VG_CENTER);
+  vg_text("92 sounds, CC0 / public domain  -  free and open source (AGPL-3.0)", 240, 274, VG_SMALL, C_DIM, VG_CENTER);
+  vg_text("MENU or RETURN closes", 240, 296, VG_SMALL, C_DIM, VG_CENTER);
 }
 static int leds_ok;
 static void leds(void)
@@ -817,14 +837,14 @@ void vibe_on_draw(uint16_t *fb)
   leds();
   if (help) { static char tt[32]; strcpy(tt, "PULSAR - "); cat(tt, PG_NAME[page]); vg_controls(tt, HELP_ROWS, (int)(sizeof HELP_ROWS / sizeof HELP_ROWS[0] / 2)); return; }
   if (about) { draw_about(); return; }
-  vg_clear(C_BG);
+  vg_clear(C_BG); grid_bg(480, 320, 24);
   draw_header();
   draw_main();
   draw_knobs();
   vf_begin();
   for (int k = 0; k < 4; k++) vf_encoder(VE_1 + k, k * 120 + 5, 182, 110, 96);
   for (int f = 0; f < 6; f++) vf_key(VB_F1 + f, f * 80 + 3, 286, 74, 30);
-  vf_end(C_CYAN);
+  vf_end(ACC);
 }
 
 /* ---------------------------------------------------------------------------------------------- the stage: the web's LIVE view */
@@ -836,31 +856,40 @@ static const int MKN[4] = { G_DRIVE, G_COMP, G_HUMAN, G_MASTER };
 void vibe_on_stage(uint16_t *fb, int w, int h)
 {
   (void)fb; (void)w; (void)h; char b[64], n[12], sp[40]; int m = trick_mask();
-  vg_clear(C_BG);
-  spaced("PULSAR", sp); vg_text(sp, 24, 10, VG_BIG, C_TXT, VG_LEFT);
-  vg_text("a drum machine for broken beats", 26, 38, VG_SMALL, C_DIM, VG_LEFT);
-  vg_round(250, 12, 112, 30, 7, C_BTN); vg_frame(250, 12, 112, 30, 1, a_playing ? C_LIME : C_LINE2);
-  vg_text(a_playing ? "STOP" : "PLAY", 306, 19, VG_BOLD, a_playing ? C_LIME : C_TXT, VG_CENTER);
-  vg_text("BPM", 378, 20, VG_SMALL, C_DIM, VG_LEFT); vg_ftoa(px_tele()[1], 0, n); vg_text(n, 412, 12, VG_BIG, C_CYAN, VG_LEFT);
-  vg_round(470, 12, 200, 30, 7, C_BTN); vg_frame(470, 12, 200, 30, 1, C_LINE2); strcpy(b, "<  "); cat(b, PX_STY_NAME[style]); cat(b, "  >"); vg_text(b, 570, 19, VG_BOLD, C_TXT, VG_CENTER);
+  vg_clear(C_BG); grid_bg(960, 540, 24);
+  vg_rect(0, 0, 6, 66, C_HOT);                                                    /* the brand mark */
+  spaced("PULSAR", sp); vg_text(sp, 22, 8, VG_BIG, C_TXT, VG_LEFT);
+  vg_text("FIG.01 - LIVE VIEW", 24, 34, VG_SMALL, C_HOT, VG_LEFT); vg_text("a drum machine for broken beats", 24, 49, VG_SMALL, C_DIM, VG_LEFT);
+  if (a_playing) vg_rect(250, 12, 112, 30, C_LIME); else { vg_rect(250, 12, 112, 30, C_BTN); vg_frame(250, 12, 112, 30, 1, C_LINE2); }
+  vg_text(a_playing ? "STOP" : "PLAY", 306, 19, VG_BOLD, a_playing ? C_BG : C_TXT, VG_CENTER);
+  vg_text("BPM", 378, 20, VG_SMALL, C_DIM, VG_LEFT); vg_ftoa(px_tele()[1], 0, n); vg_text(n, 412, 12, VG_BIG, C_HOT, VG_LEFT);
+  vg_rect(470, 12, 200, 30, C_BTN); vg_frame(470, 12, 200, 30, 1, C_LINE2); vg_rect(470, 12, 3, 30, C_HOT);
+  strcpy(b, "<  "); cat(b, PX_STY_NAME[style]); cat(b, "  >"); vg_text(b, 570, 19, VG_BOLD, C_TXT, VG_CENTER);
   vg_text("PATTERN", 686, 20, VG_SMALL, C_DIM, VG_LEFT);
   for (int p = 0; p < 12; p++) { int bx = 748 + (p % 6) * 32, by = 10 + (p / 6) * 22, on = p == patn;
-    vg_round(bx, by, 28, 19, 5, on ? C_CYAN : C_BTN); vg_text(CH_PATN[p], bx + 14, by + 2, VG_SMALL, on ? C_BG : C_TXT, VG_CENTER); }
+    if (on) vg_rect(bx, by, 28, 19, C_HOT); else { vg_rect(bx, by, 28, 19, C_BTN); vg_frame(bx, by, 28, 19, 1, C_LINE); }
+    vg_text(CH_PATN[p], bx + 14, by + 2, VG_SMALL, on ? C_BG : C_TXT, VG_CENTER); }
   { static const char *const SB[4] = { "NEW", "VARY", "A / B", "UNDO" };
-    for (int k = 0; k < 4; k++) { int bx = 470 + k * 70, lit = k == 2 && var_b; vg_round(bx, 48, 64, 16, 5, lit ? C_CYAN : C_BTN); vg_frame(bx, 48, 64, 16, 1, k == 0 ? C_HOT : C_LINE2);
-      vg_text(SB[k], bx + 32, 48, VG_SMALL, lit ? C_BG : k == 0 ? C_HOT : C_TXT, VG_CENTER); } }
-  vg_text(PX_PAT_NAME[style][patn], 26, 52, VG_SMALL, C_TXT2, VG_LEFT);
+    for (int k = 0; k < 4; k++) { int bx = 470 + k * 70, lit = k == 2 && var_b;
+      if (lit || k == 0) vg_rect(bx, 48, 64, 16, lit ? C_CYAN : C_HOT); else { vg_rect(bx, 48, 64, 16, C_BTN); vg_frame(bx, 48, 64, 16, 1, C_LINE2); }
+      vg_text(SB[k], bx + 32, 48, VG_SMALL, lit || k == 0 ? C_BG : C_TXT, VG_CENTER); } }
+  vg_text(PX_PAT_NAME[style][patn], 250, 50, VG_SMALL, C_TXT2, VG_LEFT);
+  vg_rect(0, 66, 960, 1, C_LINE2);
   draw_strips(SX0, SY0, SW_, SH_, 1);
+  regmark(SX0 - 10, SY0 - 2, C_DIM); regmark(SX0 + 16 * SW_ + 10, SY0 - 2, C_DIM);
   /* the step row */
-  { char nm[16]; strcpy(nm, PX_KIT_NAME[style][sel]); vg_text(nm, 24, 404, VG_BOLD, tcol(sel), VG_LEFT); }
+  { char nm[16]; strcpy(nm, PX_KIT_NAME[style][sel]); vg_rect(24, 398, 3, 36, tcol(sel)); vg_text(nm, 32, 400, VG_BOLD, tcol(sel), VG_LEFT); vg_text("FIG.02 - STEPS", 32, 418, VG_SMALL, C_DIM, VG_LEFT); }
   draw_steprow(128, 396, 52, 40, 1);
   /* the tricks, the master knobs */
   for (int i = 0; i < 16; i++) draw_trickbtn(24 + i * 50, 450, 46, 44, i, (m >> i) & 1, 1);
   static const char *const MN[4] = { "DRIVE", "GLUE", "HUMAN", "VOLUME" };
   for (int k = 0; k < 2; k++) { float cx = 848 + k * 58.0f, cy = 466, v = vd_clamp(pv[MKN[k == 0 ? 1 : 3]], 0, 1);
-    vg_circle(cx, cy, 15, C_LINE2); vg_circle(cx, cy, 12, C_BG); float aa = 0.375f + 0.75f * v; vg_line(cx, cy, cx + 10 * vd_sin(aa + 0.25f), cy + 10 * vd_sin(aa), 2, C_CYAN);
+    vg_circle(cx, cy, 15, C_LINE2); vg_circle(cx, cy, 12, C_BG);
+    for (int st = 0; st <= 16; st++) { float aa = 0.375f + 0.75f * st / 16.0f; if (st / 16.0f > v) break; vg_circle(cx + 13.5f * vd_sin(aa + 0.25f), cy + 13.5f * vd_sin(aa), 1.5f, C_HOT); }
+    float aa = 0.375f + 0.75f * v; vg_line(cx, cy, cx + 9 * vd_sin(aa + 0.25f), cy + 9 * vd_sin(aa), 2, C_TXT);
     pct(v, b); vg_text(MN[k == 0 ? 1 : 3], (int)cx, 484, VG_SMALL, C_DIM, VG_CENTER); vg_text(b, (int)cx, 498, VG_SMALL, C_TXT, VG_CENTER); }
-  vg_text("Dark Funk Durcal design  \xC2\xB7  built at Polaris Sound Lab  \xC2\xB7  Instagram @polaris.sound.lab  \xC2\xB7  DONATE: PayPal drophlex@gmail.com", 480, 522, VG_SMALL, C_DIM, VG_CENTER);
+  vg_rect(0, 516, 960, 24, C_HOT);
+  vg_text("DARK FUNK DURCAL DESIGN  \xC2\xB7  BUILT AT POLARIS SOUND LAB  \xC2\xB7  INSTAGRAM @polaris.sound.lab  \xC2\xB7  DONATE: PayPal drophlex@gmail.com", 480, 520, VG_BOLD, C_BG, VG_CENTER);
 }
 static void stage_event(const vibe_event *e)
 {
