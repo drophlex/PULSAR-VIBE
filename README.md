@@ -5,7 +5,7 @@ DARK FUNK DURCAL DESIGN · BUILT AT <b>POLARIS SOUND LAB</b> · YUCATÁN, MÉXIC
 
 <p align="center">
 <a href="https://github.com/drophlex/PULSAR-VIBE/releases/latest"><b>⤓ Download (.zip / .wasm)</b></a> &nbsp;·&nbsp;
-<a href="https://youtube.com/shorts/olc0tBhNamg"><b>▶ Watch on YouTube</b></a> &nbsp;·&nbsp; <a href="docs/video/PULSAR-VIBE-demo.mp4"><b>60-second video</b></a> &nbsp;·&nbsp;
+<a href="docs/video/PULSAR-VIBE-trailer.mp4"><b>▶ Trailer (62 s)</b></a> &nbsp;·&nbsp; <a href="https://youtube.com/shorts/olc0tBhNamg"><b>YouTube</b></a> &nbsp;·&nbsp; <a href="docs/video/PULSAR-VIBE-demo.mp4"><b>60-second walkthrough</b></a> &nbsp;·&nbsp;
 <a href="manual/PULSAR-Vibe-Manual-EN.pdf"><b>📘 Manual (EN)</b></a> &nbsp;·&nbsp;
 <a href="manual/PULSAR-Vibe-Manual-ES.pdf"><b>Manual (ES)</b></a> &nbsp;·&nbsp;
 <a href="https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD"><b>♥ Donate</b></a>
