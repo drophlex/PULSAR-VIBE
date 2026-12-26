@@ -4,7 +4,7 @@ COLOR = '#3ED6EA'
 BG = '#0B0D12'
 SHOTS = 'docs/images'
 REPO = 'https://github.com/drophlex/PULSAR-VIBE'
-DON = 'https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD'
+DON = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20PULSAR&currency_code=USD&no_shipping=1'
 
 def build(T, shot, table):
     k = lambda s: f'<span class="k">{s}</span>'

@@ -8,7 +8,7 @@ DARK FUNK DURCAL DESIGN · BUILT AT <b>POLARIS SOUND LAB</b> · YUCATÁN, MÉXIC
 <a href="docs/video/PULSAR-VIBE-trailer.mp4"><b>▶ Trailer (62 s)</b></a> &nbsp;·&nbsp; <a href="https://youtube.com/shorts/olc0tBhNamg"><b>YouTube</b></a> &nbsp;·&nbsp; <a href="docs/video/PULSAR-VIBE-demo.mp4"><b>60-second walkthrough</b></a> &nbsp;·&nbsp;
 <a href="manual/PULSAR-Vibe-Manual-EN.pdf"><b>📘 Manual (EN)</b></a> &nbsp;·&nbsp;
 <a href="manual/PULSAR-Vibe-Manual-ES.pdf"><b>Manual (ES)</b></a> &nbsp;·&nbsp;
-<a href="https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD"><b>♥ Donate</b></a>
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20PULSAR&currency_code=USD&no_shipping=1"><b>♥ Donate</b></a>
 </p>
 
 <p align="center"><img src="docs/images/stage.png" width="900" alt="PULSAR: the stage"></p>
@@ -87,4 +87,4 @@ Built with the VIBE FM SDK (Apache-2.0, © Sven Trogus). Patterns are written by
 
 El manual completo en español está en [`manual/`](manual/). El programa está en inglés.
 
-**DARK FUNK DURCAL DESIGN · CONSTRUIDO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO** — Gratis y de código abierto (AGPL-3.0). [Dona con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=USD).
+**DARK FUNK DURCAL DESIGN · CONSTRUIDO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO** — Gratis y de código abierto (AGPL-3.0). [Dona con PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=drophlex%40gmail.com&item_name=Support%20PULSAR&currency_code=USD&no_shipping=1).
